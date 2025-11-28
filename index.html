@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRSHART | Inicio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Carrito flotante arrastrable -->
+<div id="cart-icon">
+  🛒 <span id="cart-count">0</span>
+</div>
+
+<!-- Menú emergente del carrito (¡DEBE ESTAR EN TODAS LAS PÁGINAS!) -->
+<div id="cart-menu">
+  <div id="cart-summary">Tu carrito está vacío</div>
+  <a href="carrito.html">Ver carrito</a>
+  <button onclick="clearCart()">Vaciar carrito</button>
+</div>
+  <header>
+    <div class="logo">
+        <img src="logo.jpeg" alt="LOGO">
+    </div>
+    <h1>TRSH<span style="color:#ff3b60">ART</span></h1>
+
+    <nav class="top-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Ropa</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="tienda-fisica.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <div id="intro">
+    <h1> Bienvenido a TRSH<span style="color:#ff3b60">ART</span> </h1>
+  </div>
+
+  <main>
+    <section>
+      <h1>Moda Alternativa desde  León, Guanajuato</h1>
+      <p>Inspirada en lo gótico, urbano y Casual. Cada prenda es una obra de arte efímera.</p>
+      <a href="tienda.html" class="btn">Explorar Colección</a>
+    </section>
+  </main>
+
+  <script src="particles.js"></script>
+  <script src="cart.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

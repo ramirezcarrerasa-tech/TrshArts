@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRASHART | Contacto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+
+  <!-- ✅ HEADER SUPERIOR CON LOGO Y MENÚ -->
+  <header>
+    <div class="logo">
+        <img src="logo.jpeg" alt="LOGO">
+    </div>
+
+    <h1>TRASH<span style="color:#ff3b60">ART</span></h1>
+
+    <nav class="top-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Ropa</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="tienda-fisica.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>📬 Contacto & Colaboraciones</h2>
+      <p>¿Tienes alguna idea ?¿Quieres una colección personalizada? Hablanos</p>
+      
+      <button id="openDialog" class="btn">Abrir formulario</button>
+
+      <dialog id="contactDialog">
+        <h3>📨 Formulario de contacto</h3>
+        <form method="dialog">
+          <label for="alias">Nombre o alias:</label>
+          <input type="text" id="alias" placeholder="Ej: Nyx, Void, etc." required>
+
+          <label for="email">Email oscuro:</label>
+          <input type="email" id="email" placeholder="tu@reino.subterraneo" required>
+
+          <label for="producto">Producto de interés:</label>
+          <select id="producto" required>
+            <optgroup label="Ropa superior">
+              <option value="camiseta">Camiseta Baphomet</option>
+              <option value="chaqueta">Chaqueta Spikes</option>
+            </optgroup>
+            <optgroup label="Ropa inferior">
+              <option value="vestido">Vestido Eclipse</option>
+              <option value="pantalon">Pantalón Industrial</option>
+            </optgroup>
+          </select>
+
+          <label for="msg">Mensaje (opcional cifrado):</label>
+          <textarea id="msg" rows="3" placeholder="Escribe lo que quieras..."></textarea>
+
+          <button type="submit" class="btn">Enviar a la trash</button>
+          <button type="button" class="btn" style="background:#333;" onclick="document.getElementById('contactDialog').close()">Cancelar</button>
+        </form>
+      </dialog>
+    </section>
+  </main>
+
+  <!-- Embed (simulado) -->
+  <embed src="https://chat.trashart.fake" type="text/html" width="0" height="0" style="display:none;" />
+
+
+
+  <script>
+    document.getElementById('openDialog').onclick = () => {
+      document.getElementById('contactDialog').showModal();
+    };
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

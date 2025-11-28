@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRSHART | Tienda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <!-- Carrito flotante arrastrable -->
+<div id="cart-icon">
+  🛒 <span id="cart-count">0</span>
+</div>
+
+<!-- Menú emergente del carrito (¡DEBE ESTAR EN TODAS LAS PÁGINAS!) -->
+<div id="cart-menu">
+  <div id="cart-summary">Tu carrito está vacío</div>
+  <a href="carrito.html">Ver carrito</a>
+  <button onclick="clearCart()">Vaciar carrito</button>
+</div>
+
+  <!-- ✅ HEADER SUPERIOR CON LOGO Y MENÚ -->
+   <header>
+    <div class="logo">
+        <img src="logo.jpeg" alt="LOGO">
+    </div>
+        <h1>TRSH<span style="color:#ff3b60">ART</span></h1>
+
+    <nav class="top-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Ropa</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="tienda-fisica.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+  <main>
+  <section>
+    <h2>👕 Trsh Collection </h2>
+    <div class="carousel">
+      <!-- Producto 1: -->
+      <div class="product">
+        <img src="camisa1.jpg" alt=" Trsh Clasica">
+        <h3>Trsh Clasica</h3>
+        <p>Diseño grafico, estilo callejero</p>
+        <strong>€89.90</strong>
+        <br>
+        <button class="btn" onclick="addToCart('Vestido Eclipse', 89.90 )">Añadir</button>
+        <button class="btn detail-btn" onclick="showProductDetail('Vestido Eclipse')">Detalles</button>
+      </div>
+
+      <!-- Producto 2: -->
+      <div class="product">
+        <img src="camisa2.jpg" alt="Camiseta Baphomet">
+        <h3>Camiseta Baphomet</h3>
+        <p>Diseño oversize casual</p>
+        <strong>€34.90</strong>
+        <br>
+        <button class="btn" onclick="addToCart('Camiseta Baphomet', 34.90)">Añadir</button>
+        <button class="btn detail-btn" onclick="showProductDetail('Camiseta Baphomet')">Detalles</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal de detalles del producto -->
+<dialog id="productDetailDialog">
+  <h3 id="detail-title">Título del producto</h3>
+  <div id="detail-content">Cargando...</div>
+  <button class="btn" onclick="closeProductDetail()">Cerrar</button>
+</dialog>
+ 
+  <script src="cart.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

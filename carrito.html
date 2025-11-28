@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRSHART | Carrito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header>
+    <div class="logo">
+        <img src="logo.jpeg" alt="LOGO">
+    </div>
+        <h1>TRSH<span style="color:#ff3b60">ART</span></h1>
+
+    <nav class="top-nav">
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Ropa</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="tienda-fisica.html">Tienda</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>🛒 Tu Carrito</h2>
+      <div id="cartItems">
+        <p>Cargando...</p>
+      </div>
+      <p><strong>Total: €<span id="cartTotal">0.00</span></strong></p>
+      <button class="btn" onclick="proceedToCheckout()">Proceder al Pago</button>
+      <a href="tienda.html" class="btn" style="background:#444; display:inline-block; margin-left:10px;">Seguir Comprando</a>
+    </section>
+  </main>
+
+  <dialog id="checkoutDialog">
+    <h3>📦 Dirección de Envío</h3>
+    <form id="addressForm">
+      <label>Nombre:</label>
+      <input type="text" id="nombre" required>
+      <label>Dirección:</label>
+      <input type="text" id="direccion" required>
+      <label>País:</label>
+      <select id="pais" required>
+        <optgroup label="México">
+          <option value="gto">Guanajuato</option>
+          <option value="cdmx">CDMX</option>
+        </optgroup>
+        <optgroup label="Internacional">
+          <option value="es">España</option>
+          <option value="ar">Argentina</option>
+        </optgroup>
+      </select>
+      <button type="submit" class="btn">Confirmar Pedido</button>
+      <button type="button" class="btn" style="background:#333;" onclick="closeCheckout()">Cancelar</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmationDialog">
+    <h3>✅ ¡Pedido Confirmado!</h3>
+    <p>Tu pedido ha sido enviado desde León, Guanajuato. Llegará en 3-5 días.</p>
+    <button class="btn" onclick="closeConfirmation()">Cerrar</button>
+  </dialog>
+
+ 
+
+  <script src="cart.js"></script>
+  <script src="main.js"></script>
+  <script>
+    function renderCartPage() {
+      const cart = getCart();
+      const itemsDiv = document.getElementById('cartItems');
+      const totalSpan = document.getElementById('cartTotal');
+      itemsDiv.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = '<p>Tu carrito está vacío.</p>';
+      } else {
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          const div = document.createElement('div');
+          div.style.margin = '0.8rem 0';
+          div.innerHTML = `<strong>${item.name}</strong> x${item.quantity} — €${itemTotal.toFixed(2)}`;
+          itemsDiv.appendChild(div);
+        });
+      }
+      totalSpan.textContent = total.toFixed(2);
+    }
+
+    function proceedToCheckout() {
+      if (getCart().length === 0) return alert('¡Tu carrito está vacío!');
+      document.getElementById('checkoutDialog').showModal();
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutDialog').close();
+    }
+
+    function closeConfirmation() {
+      document.getElementById('confirmationDialog').close();
+    }
+
+    document.getElementById('addressForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('checkoutDialog').close();
+      document.getElementById('confirmationDialog').showModal();
+      localStorage.removeItem('trashart-cart'); // Opcional: vaciar carrito
+      document.getElementById('cartTotal').textContent = '0.00';
+      document.getElementById('cartItems').innerHTML = '<p>¡Gracias por tu compra!</p>';
+    });
+
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>
